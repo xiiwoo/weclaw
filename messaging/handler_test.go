@@ -105,11 +105,12 @@ func TestResolveAlias(t *testing.T) {
 	tests := map[string]string{
 		"cc":  "claude",
 		"cx":  "codex",
-		"oc":  "openclaw",
+		"oc":  "ollama",
 		"cs":  "cursor",
 		"km":  "kimi",
 		"gm":  "gemini",
 		"ocd": "opencode",
+		"om":  "ollama",
 	}
 	for alias, want := range tests {
 		got := h.resolveAlias(alias)

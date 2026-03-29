@@ -75,9 +75,9 @@ docker run -it -v ~/.weclaw:/root/.weclaw ghcr.io/fastclaw-ai/weclaw start
 
 | 模式 | 工作方式                                                         | 支持的 Agent                                            |
 | ---- | ---------------------------------------------------------------- | ------------------------------------------------------- |
-| ACP  | 长驻子进程，通过 stdio JSON-RPC 通信。速度最快，复用进程和会话。 | Claude, Codex, Kimi, Gemini, Cursor, OpenCode, OpenClaw |
+| ACP  | 长驻子进程，通过 stdio JSON-RPC 通信。速度最快，复用进程和会话。 | Claude, Codex, Kimi, Gemini, Cursor, OpenCode |
 | CLI  | 每条消息启动一个新进程，支持通过 `--resume` 恢复会话。           | Claude (`claude -p`)、Codex (`codex exec`)              |
-| HTTP | OpenAI 兼容的 Chat Completions API。                             | OpenClaw（HTTP 回退）                                   |
+| HTTP | OpenAI 兼容的 Chat Completions API。                             | Ollama、OpenAI、Anthropic |
 
 同时存在 ACP 和 CLI 时，自动优先选择 ACP。
 
@@ -106,7 +106,8 @@ docker run -it -v ~/.weclaw:/root/.weclaw ghcr.io/fastclaw-ai/weclaw start
 | `/km`  | Kimi     |
 | `/gm`  | Gemini   |
 | `/ocd` | OpenCode |
-| `/oc`  | OpenClaw |
+| `/oc`  | ollama |
+| `/om`  | ollama |
 
 也可以在配置文件中为每个 Agent 自定义触发命令：
 
@@ -201,11 +202,10 @@ curl -X POST http://127.0.0.1:18011/api/send \
         "OPENAI_API_KEY": "sk-xxx"
       }
     },
-    "openclaw": {
+    "ollama": {
       "type": "http",
-      "endpoint": "https://api.example.com/v1/chat/completions",
-      "api_key": "sk-xxx",
-      "model": "openclaw:main"
+      "endpoint": "http://localhost:11434/v1/chat/completions",
+      "model": "llama3"
     }
   }
 }
@@ -214,8 +214,7 @@ curl -X POST http://127.0.0.1:18011/api/send \
 环境变量：
 
 - `WECLAW_DEFAULT_AGENT` — 覆盖默认 Agent
-- `OPENCLAW_GATEWAY_URL` — OpenClaw HTTP 回退地址
-- `OPENCLAW_GATEWAY_TOKEN` — OpenClaw API Token
+- `OLLAMA_HOST` — Ollama 服务地址（默认 http://localhost:11434）
 
 自定义 agent cli 环境变量
 
@@ -308,11 +307,10 @@ docker build -t weclaw .
 # 登录（交互式，扫描二维码）
 docker run -it -v ~/.weclaw:/root/.weclaw weclaw login
 
-# 使用 HTTP Agent 启动
+# 使用 Ollama HTTP Agent 启动
 docker run -d --name weclaw \
   -v ~/.weclaw:/root/.weclaw \
-  -e OPENCLAW_GATEWAY_URL=https://api.example.com \
-  -e OPENCLAW_GATEWAY_TOKEN=sk-xxx \
+  -e OLLAMA_HOST=http://host.docker.internal:11434 \
   weclaw
 
 # 查看日志

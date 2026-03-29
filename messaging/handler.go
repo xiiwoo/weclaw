@@ -156,7 +156,7 @@ func (h *Handler) isKnownAgent(name string) bool {
 var agentAliases = map[string]string{
 	"cc":  "claude",
 	"cx":  "codex",
-	"oc":  "openclaw",
+	"oc":  "ollama",
 	"cs":  "cursor",
 	"km":  "kimi",
 	"gm":  "gemini",
@@ -167,6 +167,7 @@ var agentAliases = map[string]string{
 	"if":  "iflow",
 	"kr":  "kiro",
 	"qw":  "qwen",
+	"om":  "ollama", // om = ollama short alias
 }
 
 // resolveAlias returns the full agent name for an alias, or the original name if no alias matches.
@@ -636,7 +637,7 @@ func buildHelpText() string {
 /info - Show current agent info
 /help - Show this help message
 
-Aliases: /cc(claude) /cx(codex) /cs(cursor) /km(kimi) /gm(gemini) /oc(openclaw) /ocd(opencode) /pi(pi) /cp(copilot) /dr(droid) /if(iflow) /kr(kiro) /qw(qwen)`
+Aliases: /cc(claude) /cx(codex) /cs(cursor) /km(kimi) /gm(gemini) /oc(ollama) /om(ollama) /ocd(opencode) /pi(pi) /cp(copilot) /dr(droid) /if(iflow) /kr(kiro) /qw(qwen)`
 }
 
 func extractText(msg ilink.WeixinMessage) string {

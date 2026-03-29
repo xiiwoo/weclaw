@@ -74,9 +74,9 @@ docker run -it -v ~/.weclaw:/root/.weclaw ghcr.io/fastclaw-ai/weclaw start
 
 | Mode | How it works | Examples |
 |------|-------------|----------|
-| ACP  | Long-running subprocess, JSON-RPC over stdio. Fastest — reuses process and sessions. | Claude, Codex, Kimi, Gemini, Cursor, OpenCode, OpenClaw |
+| ACP  | Long-running subprocess, JSON-RPC over stdio. Fastest — reuses process and sessions. | Claude, Codex, Kimi, Gemini, Cursor, OpenCode |
 | CLI  | Spawns a new process per message. Supports session resume via `--resume`. | Claude (`claude -p`), Codex (`codex exec`) |
-| HTTP | OpenAI-compatible chat completions API. | OpenClaw (HTTP fallback) |
+| HTTP | OpenAI-compatible chat completions API. | Ollama, OpenAI, Anthropic |
 
 Auto-detection picks ACP over CLI when both are available.
 
@@ -105,7 +105,8 @@ Send these as WeChat messages:
 | `/km` | kimi |
 | `/gm` | gemini |
 | `/ocd` | opencode |
-| `/oc` | openclaw |
+| `/oc` | ollama |
+| `/om` | ollama |
 
 You can also define custom aliases per agent in config:
 
@@ -200,11 +201,10 @@ Config file: `~/.weclaw/config.json`
         "OPENAI_API_KEY": "sk-xxx"
       }
     },
-    "openclaw": {
+    "ollama": {
       "type": "http",
-      "endpoint": "https://api.example.com/v1/chat/completions",
-      "api_key": "sk-xxx",
-      "model": "openclaw:main"
+      "endpoint": "http://localhost:11434/v1/chat/completions",
+      "model": "llama3"
     }
   }
 }
@@ -212,8 +212,7 @@ Config file: `~/.weclaw/config.json`
 
 Environment variables:
 - `WECLAW_DEFAULT_AGENT` — override default agent
-- `OPENCLAW_GATEWAY_URL` — OpenClaw HTTP fallback endpoint
-- `OPENCLAW_GATEWAY_TOKEN` — OpenClaw API token
+- `OLLAMA_HOST` — Ollama server address (default http://localhost:11434)
 
 Custom agent CLI environment variables:
 
@@ -306,11 +305,10 @@ docker build -t weclaw .
 # Login (interactive — scan QR code)
 docker run -it -v ~/.weclaw:/root/.weclaw weclaw login
 
-# Start with HTTP agent
+# Start with Ollama HTTP agent
 docker run -d --name weclaw \
   -v ~/.weclaw:/root/.weclaw \
-  -e OPENCLAW_GATEWAY_URL=https://api.example.com \
-  -e OPENCLAW_GATEWAY_TOKEN=sk-xxx \
+  -e OLLAMA_HOST=http://host.docker.internal:11434 \
   weclaw
 
 # View logs
